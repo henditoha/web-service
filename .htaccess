@@ -1,0 +1,16 @@
+Options -Indexes
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|tests|storage|database)(/|$) - [F,L,NC]
+    RewriteRule ^uploads/(bukti_peserta|pencairan)(/|$) - [F,L,NC]
+    RewriteRule ^(config|sidebar|cek)\.php$ - [F,L,NC]
+    RewriteRule ^$ public/index.php?__route=/index.php [QSA,L]
+    RewriteRule ^health/?$ public/index.php?__route=/health [QSA,L]
+    RewriteRule ^(peserta_daftar|keygen|update_nik)\.php/(.*)$ public/index.php?__route=/$1.php&__path_info=/$2 [QSA,B,L]
+    RewriteRule ^(acara_admin|acara_list|affiliator_daftar|affiliator_laporan|affiliator_view|api_peserta|cek_status|content_action|contents|dashboard|dashboard_affiliator|dashboard_staff|demo_action|demo_request|demo_view|detail|identitas_action|identitas_admin|index|keygen|login|logout|membership_register|membership_login|membership_password_reset|membership_dashboard|membership_logout|membership_contents|membership_admin|membership_members|membership_approvals|membership_proof|membership_app_download|membership_license|pembayaran_verif|peserta_daftar|product_action|product_admin|proof|r|update_nik|user_action|users)\.php$ public/index.php?__route=/$1.php [QSA,L]
+</IfModule>

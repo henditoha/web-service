@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+storage/logs/*.log
+/storage/membership/proofs/
+/error_log
+/php.ini
+# Keep runtime uploads out of Git while retaining their access-control rules.
+uploads/**
+!uploads/**/
+!uploads/**/.htaccess
